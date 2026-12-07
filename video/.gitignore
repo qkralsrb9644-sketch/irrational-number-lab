@@ -1,0 +1,4 @@
+public/voice/
+*.mp4
+frames/
+node_modules/

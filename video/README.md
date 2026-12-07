@@ -1,11 +1,17 @@
-# 영상 제작
-교수님 조건: Claude 또는 Codex에서 코드로 제작. 과정 영상 150초, 트레일러 45초.
-실제 전후 캡처 및 커밋 날짜를 확인한 뒤 Codex/Claude에서 아래 요청을 실행한다.
+# 실제 화면 기반 Remotion 영상
 
-## 과정 영상
-Remotion으로 150초 영상 제작. 원본 커밋과 최종 버전을 각각 브라우저에서 캡처하고 첫 화면, 진행 표시, 정밀 수사 기능의 전후를 비교해 줘. CHECKLIST.md와 PROMPTS.md의 사실만 사용하고 실제 프롬프트와 수정 이유를 넣어 줘. 자막과 내레이션을 구성하고 video 폴더에 코드 및 mp4를 저장해 줘.
+CODEX_TASK.md의 길이 기준(과정 152초 / 트레일러 54초)을 사용합니다.
+현재 결과는 자막 검수 전 초안입니다. CHECKLIST.md에 완료/미완료 항목을 구분합니다.
 
-## 트레일러
-Remotion으로 45초 광고 영상 제작. 중3 대상 무리수 탐정단을 소개하고 정사각형 대각선, 근삿값 수직선, 분류 미션, PDF 자료를 실제 화면으로 시연해 줘. video 폴더에 코드 및 mp4를 저장해 줘.
+```sh
+cd video
+npm ci
+npx playwright install chromium
+node capture.mjs <원본-worktree> <개선-worktree>
+node render.mjs <로컬-출력-폴더>
+```
 
-현재 미렌더링. 영상 제작 도구 사용 이력을 허위로 작성하지 않는다.
+public/voice/process.m4a 및 trailer.m4a가 필요합니다. 음성과 MP4는 커밋하지 않습니다.
+public/captures는 실제 로컬 앱 화면입니다. capture-results.json에는 실측과 브라우저 검증 결과가 있습니다.
+기존 render.py는 설명용 그래픽을 생성하는 이전 구현으로 보존하며 새 제작에는 render.mjs를 사용합니다.
+한국어 글꼴이 설치된 환경에서 렌더링하세요.

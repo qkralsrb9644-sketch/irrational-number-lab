@@ -1,0 +1,23 @@
+{
+  "before": {
+    "hero": {
+      "x": 80,
+      "y": 94,
+      "width": 1120,
+      "height": 595
+    },
+    "title": "분수로는 잡히지 않는\n수상한 수, √2"
+  },
+  "after": {
+    "hero": {
+      "x": 80,
+      "y": 94,
+      "width": 1120,
+      "height": 557.40625
+    },
+    "title": "분수로는 잡히지 않는\n수상한 수, √2"
+  },
+  "unanswered": true,
+  "mobileNoOverflow": true,
+  "storageNotice": true
+}
